@@ -384,6 +384,32 @@ ul { list-style: none; }
 .player-card--tba .player-name { color: rgba(255,255,255,.25); }
 .player-card--tba .player-pos { color: rgba(255,255,255,.18); letter-spacing: .05em; }
 
+/* ── PLAYER POSTERS ───────────────────────────────────────── */
+.player-card--poster { display: block; }
+.player-card--poster .player-photo { height: auto; }
+.player-card--poster:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.player-num { color: var(--red-light); }
+.player-card--poster .player-num, .player-card--poster .player-pos { color: #E0696F; }
+.poster-viewer {
+  position: fixed; inset: 0; margin: auto; padding: 0; border: 0;
+  width: fit-content; height: fit-content; max-width: none; max-height: none;
+  background: transparent; overflow: visible;
+}
+.poster-viewer::backdrop { background: rgba(0,0,0,.9); }
+.poster-viewer-img {
+  width: min(94vw, 67.5vh); width: min(94vw, 67.5dvh);
+  aspect-ratio: 3/4; border-radius: 8px; background: var(--dark2);
+}
+.poster-btn {
+  position: absolute; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.75);
+  color: var(--white); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.poster-btn:hover { background: var(--red); }
+.poster-btn--close { top: 8px; right: 8px; font-size: 1.1rem; }
+.poster-btn--prev { left: 8px; top: calc(50% - 22px); }
+.poster-btn--next { right: 8px; top: calc(50% - 22px); }
+
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 @media (max-width: 768px) {
   .nav-toggle { display: flex; }
@@ -417,4 +443,7 @@ ul { list-style: none; }
 @media (max-width: 480px) {
   .section { padding: 60px 0; }
   .about-stats { grid-template-columns: 1fr 1fr; }
+  .roster-grid--posters { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .roster-grid--posters .player-info { padding: 12px; }
+  .roster-grid--posters .player-pos { font-size: .7rem; letter-spacing: .04em; }
 }

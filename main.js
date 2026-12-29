@@ -74,3 +74,33 @@ if (tryoutForm) {
     }
   });
 }
+
+// Player poster viewer (without JS, each card just links to its poster image)
+const viewer = document.getElementById('posterViewer');
+if (viewer && viewer.showModal) {
+  const cards = [...document.querySelectorAll('[data-poster]')];
+  const img = viewer.querySelector('.poster-viewer-img');
+  let current = 0;
+
+  const show = i => {
+    current = (i + cards.length) % cards.length;
+    img.src = cards[current].href;
+    img.alt = cards[current].querySelector('img').alt;
+  };
+
+  cards.forEach((card, i) => card.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    show(i);
+    viewer.showModal();
+  }));
+
+  viewer.querySelector('.poster-btn--close').addEventListener('click', () => viewer.close());
+  viewer.querySelector('.poster-btn--prev').addEventListener('click', () => show(current - 1));
+  viewer.querySelector('.poster-btn--next').addEventListener('click', () => show(current + 1));
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+}
